@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  winjob:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "<your_port>:8501" # Change <your_port> to the port you are assigned
+    environment:
+      # Tell your app where to reach Ollama
+      OLLAMA_HOST: http://172.17.0.1:11434
+    extra_hosts:
+      - "host.docker.internal:172.17.0.1"
+    restart: unless-stopped
